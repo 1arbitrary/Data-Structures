@@ -5,20 +5,17 @@
 int main()
 {
   TwoThreeFour<int> t;
+  std::array<int, 19> insert_vals { 40, 20, 60, 10, 30, 50, 70, 5, 15, 25, 35, 45, 55, 65, 75, 1, 7, 13, 17 };
+  std::array<int, 19> delete_vals { 75, 65, 55, 45, 35, 25, 15, 5, 70, 60, 50, 40, 30, 20, 10, 17, 13, 7, 1 };
 
-  std::array<int, 18> vals { 100, 50, 150, 25, 75, 125, 175, 60, 65, 70, 61, 62, 63, 64, 66, 67, 68, 69 };
-
-  for (int x : vals) {
+  for (int x : insert_vals) {
     t.insert(x);
   }
+  t.print();
 
-  std::array<int, 18> delete_vals { 25, 175, 50, 150, 60, 125, 61, 100, 62, 75, 63, 70, 64, 69, 65, 68, 66, 67 };
-
-  for (std::size_t i { 0 }; i < 18; i++) {
-    std::println("Deleting Value : {}\n pre-delete : ", delete_vals[i]);
-    t.print();
-    t.Delete(delete_vals[i]);
-    std::println("Post Delete");
+  for (int value : delete_vals) {
+    std::println("Deleting Value : {}", value);
+    t.Delete(value); 
     t.print();
   }
   return 0;
