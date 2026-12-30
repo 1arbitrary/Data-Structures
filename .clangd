@@ -11,7 +11,8 @@ Index:
   Background: Build
 
 Diagnostics:
-  UnusedIncludes: None
+  MissingIncludes: Strict
+  UnusedIncludes: Strict
   ClangTidy:
     FastCheckFilter: Strict
 
